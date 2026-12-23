@@ -40,6 +40,9 @@ That's it. `<ChalkDefs />` mounts the SVG filter defs that power the pencil bord
 | `<Tabs>` | Segmented control |
 | `<Carousel>` | One child at a time · header label + ghost arrows · controlled or uncontrolled |
 | `<Timeline>` | Horizontal history stops · pairs with `<Carousel>` |
+| `<Dialog>` | Modal on the native `<dialog>` · title, scrolling body, optional footer |
+| `<Stepper>` | Vertical steps, one open at a time · green check mark for done steps |
+| `<Meter>` | How much of something there is, from 0 to 1 |
 | `<StoryIntro>` | Story told one line at a time, each line centered like scrolling lyrics · finale slot · skip for returning visitors |
 | `<Logo>` | Wordmark + mark, color-customizable |
 | `<ChalkDefs>` | The filter defs. Mount once. |
