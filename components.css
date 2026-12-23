@@ -532,3 +532,240 @@
     transform: none;
   }
 }
+
+/* ============================================================
+   DIALOG
+   ============================================================ */
+.stk-dialog {
+  position: fixed;
+  width: min(100% - 2 * var(--space-4), 34rem);
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-press-2), var(--shadow-ambient-3);
+  color: var(--fg-2);
+  font-family: var(--font-sans);
+}
+.stk-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+/* The pencil edge sits on the dialog and not on the scrolling sheet, so it stays put. */
+.stk-dialog::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid var(--border-strong);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#stark-chalk);
+}
+.stk-dialog::backdrop {
+  background: rgba(19, 19, 23, 0.5);
+}
+html:has(.stk-dialog[open]) {
+  overflow: hidden;
+}
+/* Everything scrolls together under a title that stays. The close button is
+   inside, so the arrow keys scroll long text from the moment it opens. */
+.stk-dialog__sheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 5rem;
+}
+.stk-dialog__header,
+.stk-dialog__footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface-raised);
+}
+.stk-dialog__header {
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-3) var(--space-6);
+}
+.stk-dialog__title {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--size-24);
+  font-weight: var(--weight-black);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+}
+.stk-dialog__body {
+  padding: 0 var(--space-6) var(--space-6);
+  font-size: var(--size-16);
+  line-height: var(--lh-normal);
+}
+.stk-dialog__footer {
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stk-dialog[open] {
+    animation: stk-dialog-in var(--dur-slow) var(--ease-out);
+  }
+  .stk-dialog[open]::backdrop {
+    animation: stk-dialog-backdrop-in var(--dur-slow) var(--ease-out);
+  }
+}
+@keyframes stk-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+@keyframes stk-dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   STEPPER
+   ============================================================ */
+.stk-stepper {
+  --marker: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+}
+.stk-stepper__step {
+  position: relative;
+  padding: 0 0 var(--space-5) calc(var(--marker) + var(--space-3));
+}
+.stk-stepper__step:last-child {
+  padding-bottom: 0;
+}
+/* A pencil line down to the next marker */
+.stk-stepper__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--marker) + 4px);
+  bottom: 4px;
+  left: calc(var(--marker) / 2 - 1px);
+  width: 2px;
+  background: var(--border-medium);
+  filter: url(#stark-chalk-soft);
+}
+.stk-stepper__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: var(--radius-circle);
+  color: var(--fg-2);
+  font-size: var(--size-14);
+  font-weight: var(--weight-black);
+  line-height: 1;
+}
+.stk-stepper__marker::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--border-medium);
+  border-radius: inherit;
+  filter: url(#stark-chalk-soft);
+}
+.stk-stepper__step--active .stk-stepper__marker {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.stk-stepper__step--done .stk-stepper__marker {
+  background: var(--stark-green-600);
+  color: var(--on-brand);
+}
+.stk-stepper__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stk-stepper__title {
+  display: block;
+  width: 100%;
+  min-height: var(--marker);
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--size-16);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-normal);
+  text-align: left;
+}
+button.stk-stepper__title {
+  cursor: pointer;
+}
+button.stk-stepper__title:hover,
+.stk-stepper__step--active .stk-stepper__title {
+  color: var(--fg-1);
+}
+button.stk-stepper__title:focus-visible {
+  outline: none;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-focus);
+}
+.stk-stepper__content {
+  padding-top: var(--space-2);
+  color: var(--fg-2);
+}
+/* The check mark is drawn, the way you would tick a list */
+@media (prefers-reduced-motion: no-preference) {
+  .stk-stepper__check {
+    stroke-dasharray: 1;
+    animation: stk-stepper-check 400ms var(--ease-out);
+  }
+}
+@keyframes stk-stepper-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ============================================================
+   METER
+   ============================================================ */
+.stk-meter {
+  --meter-color: var(--brand);
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--meter-color) 20%, var(--surface-canvas));
+}
+.stk-meter__fill {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--meter-color);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+@media (prefers-color-scheme: dark) {
+  /* The brand blue is too dark to read on the board */
+  .stk-meter { --meter-color: var(--stark-blue-300); }
+}
+[data-theme="dark"] .stk-meter { --meter-color: var(--stark-blue-300); }
+[data-theme="light"] .stk-meter { --meter-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .stk-meter__fill {
+    transition: none;
+  }
+}

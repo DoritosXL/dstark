@@ -43,6 +43,15 @@ export type { CarouselProps } from './components/Carousel';
 export { Timeline } from './components/Timeline';
 export type { TimelineProps, TimelineStop } from './components/Timeline';
 
+export { Dialog } from './components/Dialog';
+export type { DialogProps } from './components/Dialog';
+
+export { Stepper } from './components/Stepper';
+export type { StepperProps, Step } from './components/Stepper';
+
+export { Meter } from './components/Meter';
+export type { MeterProps } from './components/Meter';
+
 export { StoryIntro } from './components/StoryIntro';
 export type { StoryIntroProps, StoryIntroAlign } from './components/StoryIntro';
 
