@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/DoritosXL/dstark/compare/v0.2.1...v0.2.2) (2026-12-23)
+
+
+### Features
+
+* add Dialog, Stepper and Meter ([#8](https://github.com/DoritosXL/dstark/issues/8)) ([076b2d4](https://github.com/DoritosXL/dstark/commit/076b2d4c02603d21b354d72c1437fec3e7ad67f8))
+
 ## [0.2.1](https://github.com/DoritosXL/dstark/compare/v0.2.0...v0.2.1) (2026-09-14)
 
 
